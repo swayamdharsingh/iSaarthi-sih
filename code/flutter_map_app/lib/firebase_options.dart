@@ -11,7 +11,7 @@ import 'package:flutter/foundation.dart'
 /// import 'firebase_options.dart';
 /// // ...
 /// await Firebase.initializeApp(
-///   options: DefaultFirebaseOptions.currentPlatform,
+///    options: DefaultFirebaseOptions.currentPlatform,
 /// );
 /// ```
 class DefaultFirebaseOptions {
@@ -41,7 +41,7 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyCPEYlmUYHoiHJfenBTRuA6Gs7klfyHTeE',
+    apiKey: String.fromEnvironment('FIREBASE_API_KEY_WEB'),
     appId: '1:209480732477:web:bae888e26d39e606ea7f54',
     messagingSenderId: '209480732477',
     projectId: 'map-app-abc',
@@ -50,7 +50,7 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyCuCsjhUHgk4VahbU548_pdXs9M8j-G5jI',
+    apiKey: String.fromEnvironment('FIREBASE_API_KEY_ANDROID'),
     appId: '1:209480732477:android:1bda5a29debe922bea7f54',
     messagingSenderId: '209480732477',
     projectId: 'map-app-abc',
@@ -58,7 +58,7 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyC0wwMJxBE_qbyjOImFA1eWDFWB4JV6XKA',
+    apiKey: String.fromEnvironment('FIREBASE_API_KEY_IOS'),
     appId: '1:209480732477:ios:e6f2f43339cee3cdea7f54',
     messagingSenderId: '209480732477',
     projectId: 'map-app-abc',
@@ -67,7 +67,7 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyC0wwMJxBE_qbyjOImFA1eWDFWB4JV6XKA',
+    apiKey: String.fromEnvironment('FIREBASE_API_KEY_IOS'), // Shared with iOS config
     appId: '1:209480732477:ios:e6f2f43339cee3cdea7f54',
     messagingSenderId: '209480732477',
     projectId: 'map-app-abc',
@@ -76,12 +76,11 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyCPEYlmUYHoiHJfenBTRuA6Gs7klfyHTeE',
+    apiKey: String.fromEnvironment('FIREBASE_API_KEY_WEB'), // Shared with Web config
     appId: '1:209480732477:web:d808fab80a82452aea7f54',
     messagingSenderId: '209480732477',
     projectId: 'map-app-abc',
     authDomain: 'map-app-abc.firebaseapp.com',
     storageBucket: 'map-app-abc.firebasestorage.app',
   );
-
 }
